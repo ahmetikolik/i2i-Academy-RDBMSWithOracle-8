@@ -1,0 +1,8 @@
+CREATE OR REPLACE TRIGGER trg_books_audit
+AFTER INSERT ON BOOKS
+FOR EACH ROW
+BEGIN
+    INSERT INTO AUDIT_LOGS (book_id, inserted_by, inserted_at)
+    VALUES (:NEW.id, USER, SYSTIMESTAMP);
+END;
+/
